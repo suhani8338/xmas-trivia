@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090146">
+  <title>X'mas trivia</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="questions.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <svg class="doodle bow" viewBox="0 0 120 54" aria-hidden="true">
+        <path d="M56 19C40 1 11 2 14 15c2 11 25 8 42 4Zm8 0C80 1 109 2 106 15c-2 11-25 8-42 4ZM55 20C40 9 21 8 20 15c1 6 22 3 35 5Zm10 0C80 9 99 8 100 15c-1 6-22 3-35 5ZM55 18q5-4 10 0l-2 7h-6ZM57 24C49 38 32 30 17 49l-2-5-7 4C24 24 40 29 55 21m8 3c8 14 25 6 40 25l2-5 7 4C96 24 80 29 65 21"/>
+      </svg>
+      <svg class="doodle gift" viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M22 40 77 35 79 78 25 84Z M20 31 78 26 80 37 21 43Z M48 29 52 81 M24 59 78 54 M48 29C15 26 28 1 43 18L48 29C50 8 71 4 65 18 62 25 55 27 48 29Z M11 20v10m-5-5h10 M85 58l1 13m-7-6h14"/>
+      </svg>
+      <h1>X'mas trivia</h1>
+      <svg class="doodle star" viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M47 31c-2-12 5-27 10-24 6 4-2 17-10 24Zm0 0 9 19 22 3-16 15 4 21-19-10-19 10 4-22-16-15 22-3zM16 27v10m-5-5h10m52 3v10m-5-5h10"/>
+      </svg>
+    </header>
+
+    <section class="board" aria-labelledby="board-title">
+      <svg class="doodle side-art candy" viewBox="0 0 72 102" aria-hidden="true">
+        <path d="M20 88 39 36c4-11-7-15-11-6l-3 7c-3 7-15 3-12-5l3-7C27 1 60 14 51 39L32 92c-3 8-15 4-12-4ZM22 82l15-3m-11-9 15-3m-10-9 15-3m-10-9 15-3m-12-8 12-6m-15-7 3-9m-14 15-9-4m41 35v12m-6-6h12M9 55v8m-4-4h8"/>
+      </svg>
+      <svg class="doodle side-art sprig" viewBox="0 0 78 90" aria-hidden="true">
+        <path d="M11 80C33 62 52 40 66 9M24 69l-4-22m12 14-2-25m11 16-2-29m10 17 2-23m6 11 3-17M24 69l24-3m-15-6 25-5m-17-4 25-7m-17-3 21-10m-13-3 15-8"/>
+      </svg>
+      <svg class="doodle side-art tree" viewBox="0 0 96 110" aria-hidden="true">
+        <path d="M47 25C40 44 31 50 21 58c7 0 14-3 18-6-6 12-16 20-25 27 11 1 22-5 29-11-4 11-13 22-22 26 10 2 20-3 27-9 7 6 17 11 26 8-10-6-16-14-20-26 8 6 17 11 28 9-11-7-19-15-24-26 6 4 12 5 17 3-12-8-22-18-28-28Zm1 60v21m-1-96v15m-7-9 14 3m-12 4 11-12"/>
+      </svg>
+      <svg class="doodle side-art ornament" viewBox="0 0 92 88" aria-hidden="true">
+        <path d="M45 31c-10-16 13-30 4-14l-4 14Zm-6 9 1-9 11 1 1 9m-13-1C24 49 12 48 9 58c-4 12 22 16 31 18l7 7 7-7c10-3 32-6 31-17-1-12-19-11-33-19ZM29 51v14m-7-7h14m-12-5 10 10m0-10-10 10m34-15v18m-9-9h18m-15-6 12 12m0-12-12 12"/>
+      </svg>
+      <div class="board-bar">
+        <div class="board-switch" role="group" aria-label="Select a board">
+          <button type="button" class="board-tab" data-board="0" aria-pressed="true">Board 1</button>
+          <button type="button" class="board-tab" data-board="1" aria-pressed="false">Board 2</button>
+        </div>
+        <h2 id="board-title" class="sr-only">Board 1</h2>
+        <p id="progress" class="progress" role="status"></p>
+        <button type="button" id="reset-game" class="board-tab">New game</button>
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="board-note" class="board-note" hidden>Board 2 is ready for its questions.</p>
+      <noscript><p class="board-note">Enable JavaScript to play X'mas trivia.</p></noscript>
+    </section>
+    <footer>
+      <svg class="doodle snowflake" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 3v34M5 11l30 18M5 29l30-18M15 7l5 5 5-5m-10 26 5-5 5 5M6 17l7-1-2-7m23 14-7 1 2 7M7 23l6 1-2 7m23-14-7-1 2-7"/>
+      </svg>
+      <span>Pick a category and point value</span>
+      <svg class="doodle snowflake" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 3v34M5 11l30 18M5 29l30-18M15 7l5 5 5-5m-10 26 5-5 5 5M6 17l7-1-2-7m23 14-7 1 2 7M7 23l6 1-2 7m23-14-7-1 2-7"/>
+      </svg>
+    </footer>
+    <p id="storage-warning" class="board-note" role="status" hidden></p>
+  </main>
+
+  <dialog id="clue-dialog" aria-labelledby="clue-category">
+    <div class="dialog-top">
+      <span id="clue-value" class="clue-value"></span>
+      <button id="close-clue" type="button" aria-label="Back to board" class="close-clue">&times;</button>
+    </div>
+    <h2 id="clue-category"></h2>
+    <div class="flip-stage">
+      <div id="clue-card" class="clue-card">
+        <div id="question-face" class="face">
+          <p class="eyebrow">Question</p>
+          <p id="question-text" class="clue-text"></p>
+        </div>
+        <div id="answer-face" class="face answer-face" aria-hidden="true">
+          <p class="eyebrow">Answer</p>
+          <p id="answer-text" class="clue-text"></p>
+        </div>
+      </div>
+    </div>
+    <p id="answer-announcement" class="sr-only" role="status"></p>
+    <button id="clue-action" type="button" class="clue-action" autofocus>Show answer</button>
+  </dialog>
+</body>
+</html>

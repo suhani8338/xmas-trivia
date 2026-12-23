@@ -1,0 +1,149 @@
+@font-face {
+  font-family: "Homemade Apple";
+  src: url("homemade-apple.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --navy: #090146;
+  --ink: #170f47;
+  --red: #820e19;
+  --paper: #fffaf7;
+  --line: #ffffff47;
+  --script: "Homemade Apple", "Segoe Script", "Bradley Hand", cursive;
+  font-family: var(--script);
+  background: var(--navy);
+  color: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; }
+button { font: inherit; }
+button:enabled { cursor: pointer; }
+button:focus-visible { outline: 3px solid #ffabaf; outline-offset: 3px; z-index: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shell { max-width: 64rem; margin-inline: auto; padding: clamp(0.65rem, 3vw, 2rem); }
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 clamp(0.25rem, 3vw, 2rem);
+  text-align: center;
+  padding: 0 0 clamp(1rem, 3vw, 2rem);
+}
+.masthead h1 {
+  font: 400 clamp(2.4rem, 8vw, 4.65rem)/1.45 var(--script);
+  margin: 0;
+  text-shadow: 0.04em 0.05em var(--red);
+}
+.eyebrow, footer {
+  font-size: clamp(0.8rem, 2.5vw, 1rem);
+}
+.eyebrow { margin: 0; }
+.doodle { width: min(100%, 6rem); fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.bow { grid-column: 1 / -1; justify-self: center; width: clamp(3.75rem, 10vw, 7rem); margin-bottom: 0.3rem; }
+.gift { justify-self: end; transform: rotate(-8deg); }
+.star { justify-self: start; transform: rotate(9deg); }
+
+.board { position: relative; }
+.side-art { display: none; }
+.board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 0.8rem; }
+.board-switch { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.board-tab {
+  min-height: 2.75rem;
+  border: 0;
+  padding: 0.25rem 0.45rem;
+  background: transparent;
+  color: var(--paper);
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+}
+.board-tab:hover { color: #ffced2; }
+.board-tab[aria-pressed="true"] {
+  text-decoration: underline solid #ffa4ad 0.12em;
+  text-underline-offset: 0.35em;
+}
+.board-tab:first-child { padding-inline-start: 0; }
+#reset-game { padding-inline-end: 0; }
+.progress { margin: 0; color: #e3dcef; font-size: clamp(0.78rem, 2vw, 0.95rem); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.25rem, 1vw, 0.85rem); }
+.category, .tile { display: grid; place-items: center; min-width: 0; text-align: center; border-radius: 0.35rem; }
+.category {
+  margin: 0;
+  padding: 0.5rem 0.2rem;
+  min-height: clamp(3.65rem, 8.5vw, 6rem);
+  background: var(--red);
+  color: white;
+  font: 400 clamp(0.95rem, 3vw, 1.85rem)/1.35 var(--script);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.tile {
+  min-height: clamp(3.35rem, 8vw, 5.5rem);
+  border: 1px solid transparent;
+  padding: 0.2rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(1.4rem, 4.5vw, 2.4rem)/1.2 var(--script);
+}
+.tile:enabled:hover { background: #ffd9d8; color: #691522; }
+.tile:disabled { background: #18134a; color: #c6b8db; border-color: #ffffff24; }
+.tile.is-played { font-size: clamp(1rem, 3vw, 1.5rem); }
+.board-note { text-align: center; margin: 0.9rem 0 0.25rem; color: #e3dcef; }
+footer { display: flex; justify-content: center; align-items: center; gap: 0.65rem; margin-top: 1.15rem; text-align: center; }
+.snowflake { width: clamp(1.25rem, 4vw, 2.65rem); flex: none; color: #ffd1d4; }
+
+dialog {
+  width: min(calc(100% - 1rem), 68rem);
+  max-height: calc(100dvh - 1rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(0.85rem, 3vw, 1.8rem);
+  background: var(--navy);
+  color: var(--paper);
+  text-align: center;
+}
+dialog::backdrop { background: #05031cce; }
+.dialog-top { display: flex; justify-content: space-between; align-items: center; }
+.clue-value { border-radius: 2rem; background: var(--red); padding: 0.4rem 0.85rem; }
+.close-clue { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--paper); font-size: 1.45rem; line-height: 1; }
+dialog h2 { margin: 0.5rem 0 1rem; font: 400 clamp(1.35rem, 4vw, 2.35rem)/1.4 var(--script); }
+.flip-stage { perspective: 80rem; }
+.clue-card { display: grid; transform-style: preserve-3d; transition: transform 450ms ease; }
+.clue-card.is-flipped { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  min-height: clamp(14rem, 48dvh, 27rem);
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  backface-visibility: hidden;
+}
+.answer-face { transform: rotateY(180deg); background: var(--red); color: white; }
+.clue-text { margin: 0.65em 0 0; font: 400 clamp(1.2rem, 4vw, 2.25rem)/1.6 var(--script); white-space: pre-line; overflow-wrap: anywhere; }
+.clue-action { min-height: 2.75rem; margin-top: 1rem; border: 0; border-radius: 0.35rem; padding: 0.5rem 1.2rem; background: var(--paper); color: var(--ink); }
+.clue-action:hover, .close-clue:hover { background: #ffd9d8; color: var(--ink); }
+@media (min-width: 54rem) {
+  .shell { max-width: 96rem; padding-inline: clamp(3rem, 6vw, 6rem); }
+  .side-art { display: block; position: absolute; width: clamp(2rem, 4vw, 4.5rem); pointer-events: none; }
+  .candy { top: 21%; right: calc(100% + 0.6rem); transform: rotate(-11deg); }
+  .sprig { top: 16%; left: calc(100% + 0.6rem); transform: rotate(12deg); }
+  .tree { bottom: 4%; left: calc(100% + 0.6rem); transform: rotate(8deg); }
+  .ornament { bottom: 6%; right: calc(100% + 0.6rem); transform: rotate(-9deg); }
+}
+@media (max-width: 34rem) {
+  .masthead { grid-template-columns: clamp(1.7rem, 8vw, 2.75rem) minmax(0, 1fr) clamp(1.7rem, 8vw, 2.75rem); }
+  .masthead h1 { font-size: clamp(1.75rem, 7.4vw, 3rem); }
+  .board-bar { column-gap: 0.5rem; }
+  .progress { order: 1; flex-basis: 100%; text-align: center; }
+  .category { font-size: clamp(0.75rem, 2.85vw, 1rem); }
+}
+@media (prefers-reduced-motion: reduce) { .clue-card { transition: none; } }
